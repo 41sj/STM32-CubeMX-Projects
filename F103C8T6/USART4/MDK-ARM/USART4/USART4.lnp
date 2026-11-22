@@ -1,0 +1,24 @@
+--cpu Cortex-M3
+"usart4\startup_stm32f103xb.o"
+"usart4\main.o"
+"usart4\gpio.o"
+"usart4\usart.o"
+"usart4\stm32f1xx_it.o"
+"usart4\stm32f1xx_hal_msp.o"
+"usart4\stm32f1xx_hal_gpio_ex.o"
+"usart4\stm32f1xx_hal_uart.o"
+"usart4\stm32f1xx_hal.o"
+"usart4\stm32f1xx_hal_rcc.o"
+"usart4\stm32f1xx_hal_rcc_ex.o"
+"usart4\stm32f1xx_hal_gpio.o"
+"usart4\stm32f1xx_hal_dma.o"
+"usart4\stm32f1xx_hal_cortex.o"
+"usart4\stm32f1xx_hal_pwr.o"
+"usart4\stm32f1xx_hal_flash.o"
+"usart4\stm32f1xx_hal_flash_ex.o"
+"usart4\stm32f1xx_hal_exti.o"
+"usart4\system_stm32f1xx.o"
+--library_type=microlib --strict --scatter "USART4\USART4.sct"
+--summary_stderr --info summarysizes --map --load_addr_map_info --xref --callgraph --symbols
+--info sizes --info totals --info unused --info veneers
+--list "USART4.map" -o USART4\USART4.axf

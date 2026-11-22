@@ -1,0 +1,22 @@
+--cpu Cortex-M3
+"buttom\startup_stm32f103xb.o"
+"buttom\main.o"
+"buttom\gpio.o"
+"buttom\stm32f1xx_it.o"
+"buttom\stm32f1xx_hal_msp.o"
+"buttom\stm32f1xx_hal_gpio_ex.o"
+"buttom\stm32f1xx_hal.o"
+"buttom\stm32f1xx_hal_rcc.o"
+"buttom\stm32f1xx_hal_rcc_ex.o"
+"buttom\stm32f1xx_hal_gpio.o"
+"buttom\stm32f1xx_hal_dma.o"
+"buttom\stm32f1xx_hal_cortex.o"
+"buttom\stm32f1xx_hal_pwr.o"
+"buttom\stm32f1xx_hal_flash.o"
+"buttom\stm32f1xx_hal_flash_ex.o"
+"buttom\stm32f1xx_hal_exti.o"
+"buttom\system_stm32f1xx.o"
+--strict --scatter "Buttom\Buttom.sct"
+--summary_stderr --info summarysizes --map --load_addr_map_info --xref --callgraph --symbols
+--info sizes --info totals --info unused --info veneers
+--list "Buttom.map" -o Buttom\Buttom.axf

@@ -1,0 +1,25 @@
+--cpu Cortex-M3
+"tim4\startup_stm32f103xb.o"
+"tim4\main.o"
+"tim4\gpio.o"
+"tim4\tim.o"
+"tim4\stm32f1xx_it.o"
+"tim4\stm32f1xx_hal_msp.o"
+"tim4\stm32f1xx_hal_gpio_ex.o"
+"tim4\stm32f1xx_hal_tim.o"
+"tim4\stm32f1xx_hal_tim_ex.o"
+"tim4\stm32f1xx_hal.o"
+"tim4\stm32f1xx_hal_rcc.o"
+"tim4\stm32f1xx_hal_rcc_ex.o"
+"tim4\stm32f1xx_hal_gpio.o"
+"tim4\stm32f1xx_hal_dma.o"
+"tim4\stm32f1xx_hal_cortex.o"
+"tim4\stm32f1xx_hal_pwr.o"
+"tim4\stm32f1xx_hal_flash.o"
+"tim4\stm32f1xx_hal_flash_ex.o"
+"tim4\stm32f1xx_hal_exti.o"
+"tim4\system_stm32f1xx.o"
+--strict --scatter "TIM4\TIM4.sct"
+--summary_stderr --info summarysizes --map --load_addr_map_info --xref --callgraph --symbols
+--info sizes --info totals --info unused --info veneers
+--list "TIM4.map" -o TIM4\TIM4.axf

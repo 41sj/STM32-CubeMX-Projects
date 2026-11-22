@@ -1,0 +1,22 @@
+--cpu Cortex-M3
+"flowingled\startup_stm32f103xb.o"
+"flowingled\main.o"
+"flowingled\gpio.o"
+"flowingled\stm32f1xx_it.o"
+"flowingled\stm32f1xx_hal_msp.o"
+"flowingled\stm32f1xx_hal_gpio_ex.o"
+"flowingled\stm32f1xx_hal.o"
+"flowingled\stm32f1xx_hal_rcc.o"
+"flowingled\stm32f1xx_hal_rcc_ex.o"
+"flowingled\stm32f1xx_hal_gpio.o"
+"flowingled\stm32f1xx_hal_dma.o"
+"flowingled\stm32f1xx_hal_cortex.o"
+"flowingled\stm32f1xx_hal_pwr.o"
+"flowingled\stm32f1xx_hal_flash.o"
+"flowingled\stm32f1xx_hal_flash_ex.o"
+"flowingled\stm32f1xx_hal_exti.o"
+"flowingled\system_stm32f1xx.o"
+--strict --scatter "flowingLED\flowingLED.sct"
+--summary_stderr --info summarysizes --map --load_addr_map_info --xref --callgraph --symbols
+--info sizes --info totals --info unused --info veneers
+--list "flowingLED.map" -o flowingLED\flowingLED.axf

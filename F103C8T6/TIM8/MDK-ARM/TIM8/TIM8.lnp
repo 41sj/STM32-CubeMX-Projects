@@ -1,0 +1,25 @@
+--cpu Cortex-M3
+"tim8\startup_stm32f103xb.o"
+"tim8\main.o"
+"tim8\gpio.o"
+"tim8\tim.o"
+"tim8\stm32f1xx_it.o"
+"tim8\stm32f1xx_hal_msp.o"
+"tim8\stm32f1xx_hal_gpio_ex.o"
+"tim8\stm32f1xx_hal_tim.o"
+"tim8\stm32f1xx_hal_tim_ex.o"
+"tim8\stm32f1xx_hal.o"
+"tim8\stm32f1xx_hal_rcc.o"
+"tim8\stm32f1xx_hal_rcc_ex.o"
+"tim8\stm32f1xx_hal_gpio.o"
+"tim8\stm32f1xx_hal_dma.o"
+"tim8\stm32f1xx_hal_cortex.o"
+"tim8\stm32f1xx_hal_pwr.o"
+"tim8\stm32f1xx_hal_flash.o"
+"tim8\stm32f1xx_hal_flash_ex.o"
+"tim8\stm32f1xx_hal_exti.o"
+"tim8\system_stm32f1xx.o"
+--strict --scatter "TIM8\TIM8.sct"
+--summary_stderr --info summarysizes --map --load_addr_map_info --xref --callgraph --symbols
+--info sizes --info totals --info unused --info veneers
+--list "TIM8.map" -o TIM8\TIM8.axf

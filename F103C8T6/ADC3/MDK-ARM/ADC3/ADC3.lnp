@@ -1,0 +1,27 @@
+--cpu Cortex-M3
+"adc3\startup_stm32f103xb.o"
+"adc3\main.o"
+"adc3\gpio.o"
+"adc3\adc.o"
+"adc3\usart.o"
+"adc3\stm32f1xx_it.o"
+"adc3\stm32f1xx_hal_msp.o"
+"adc3\stm32f1xx_hal_gpio_ex.o"
+"adc3\stm32f1xx_hal_adc.o"
+"adc3\stm32f1xx_hal_adc_ex.o"
+"adc3\stm32f1xx_hal.o"
+"adc3\stm32f1xx_hal_rcc.o"
+"adc3\stm32f1xx_hal_rcc_ex.o"
+"adc3\stm32f1xx_hal_gpio.o"
+"adc3\stm32f1xx_hal_dma.o"
+"adc3\stm32f1xx_hal_cortex.o"
+"adc3\stm32f1xx_hal_pwr.o"
+"adc3\stm32f1xx_hal_flash.o"
+"adc3\stm32f1xx_hal_flash_ex.o"
+"adc3\stm32f1xx_hal_exti.o"
+"adc3\stm32f1xx_hal_uart.o"
+"adc3\system_stm32f1xx.o"
+--library_type=microlib --strict --scatter "ADC3\ADC3.sct"
+--summary_stderr --info summarysizes --map --load_addr_map_info --xref --callgraph --symbols
+--info sizes --info totals --info unused --info veneers
+--list "ADC3.map" -o ADC3\ADC3.axf

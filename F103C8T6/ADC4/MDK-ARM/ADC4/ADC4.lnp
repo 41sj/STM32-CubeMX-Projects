@@ -1,0 +1,28 @@
+--cpu Cortex-M3
+"adc4\startup_stm32f103xb.o"
+"adc4\main.o"
+"adc4\gpio.o"
+"adc4\adc.o"
+"adc4\dma.o"
+"adc4\usart.o"
+"adc4\stm32f1xx_it.o"
+"adc4\stm32f1xx_hal_msp.o"
+"adc4\stm32f1xx_hal_gpio_ex.o"
+"adc4\stm32f1xx_hal_adc.o"
+"adc4\stm32f1xx_hal_adc_ex.o"
+"adc4\stm32f1xx_hal.o"
+"adc4\stm32f1xx_hal_rcc.o"
+"adc4\stm32f1xx_hal_rcc_ex.o"
+"adc4\stm32f1xx_hal_gpio.o"
+"adc4\stm32f1xx_hal_dma.o"
+"adc4\stm32f1xx_hal_cortex.o"
+"adc4\stm32f1xx_hal_pwr.o"
+"adc4\stm32f1xx_hal_flash.o"
+"adc4\stm32f1xx_hal_flash_ex.o"
+"adc4\stm32f1xx_hal_exti.o"
+"adc4\stm32f1xx_hal_uart.o"
+"adc4\system_stm32f1xx.o"
+--library_type=microlib --strict --scatter "ADC4\ADC4.sct"
+--summary_stderr --info summarysizes --map --load_addr_map_info --xref --callgraph --symbols
+--info sizes --info totals --info unused --info veneers
+--list "ADC4.map" -o ADC4\ADC4.axf

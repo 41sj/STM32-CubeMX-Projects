@@ -1,0 +1,22 @@
+--cpu Cortex-M3
+"thermal\startup_stm32f103xb.o"
+"thermal\main.o"
+"thermal\gpio.o"
+"thermal\stm32f1xx_it.o"
+"thermal\stm32f1xx_hal_msp.o"
+"thermal\stm32f1xx_hal_gpio_ex.o"
+"thermal\stm32f1xx_hal.o"
+"thermal\stm32f1xx_hal_rcc.o"
+"thermal\stm32f1xx_hal_rcc_ex.o"
+"thermal\stm32f1xx_hal_gpio.o"
+"thermal\stm32f1xx_hal_dma.o"
+"thermal\stm32f1xx_hal_cortex.o"
+"thermal\stm32f1xx_hal_pwr.o"
+"thermal\stm32f1xx_hal_flash.o"
+"thermal\stm32f1xx_hal_flash_ex.o"
+"thermal\stm32f1xx_hal_exti.o"
+"thermal\system_stm32f1xx.o"
+--strict --scatter "Thermal\Thermal.sct"
+--summary_stderr --info summarysizes --map --load_addr_map_info --xref --callgraph --symbols
+--info sizes --info totals --info unused --info veneers
+--list "Thermal.map" -o Thermal\Thermal.axf

@@ -1,0 +1,24 @@
+--cpu Cortex-M3
+"usart8\startup_stm32f103xb.o"
+"usart8\main.o"
+"usart8\gpio.o"
+"usart8\usart.o"
+"usart8\stm32f1xx_it.o"
+"usart8\stm32f1xx_hal_msp.o"
+"usart8\stm32f1xx_hal_gpio_ex.o"
+"usart8\stm32f1xx_hal_uart.o"
+"usart8\stm32f1xx_hal.o"
+"usart8\stm32f1xx_hal_rcc.o"
+"usart8\stm32f1xx_hal_rcc_ex.o"
+"usart8\stm32f1xx_hal_gpio.o"
+"usart8\stm32f1xx_hal_dma.o"
+"usart8\stm32f1xx_hal_cortex.o"
+"usart8\stm32f1xx_hal_pwr.o"
+"usart8\stm32f1xx_hal_flash.o"
+"usart8\stm32f1xx_hal_flash_ex.o"
+"usart8\stm32f1xx_hal_exti.o"
+"usart8\system_stm32f1xx.o"
+--strict --scatter "USART8\USART8.sct"
+--summary_stderr --info summarysizes --map --load_addr_map_info --xref --callgraph --symbols
+--info sizes --info totals --info unused --info veneers
+--list "USART8.map" -o USART8\USART8.axf

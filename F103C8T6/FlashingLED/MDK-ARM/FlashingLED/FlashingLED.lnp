@@ -1,0 +1,22 @@
+--cpu Cortex-M3
+"flashingled\startup_stm32f103xb.o"
+"flashingled\main.o"
+"flashingled\gpio.o"
+"flashingled\stm32f1xx_it.o"
+"flashingled\stm32f1xx_hal_msp.o"
+"flashingled\stm32f1xx_hal_gpio_ex.o"
+"flashingled\stm32f1xx_hal.o"
+"flashingled\stm32f1xx_hal_rcc.o"
+"flashingled\stm32f1xx_hal_rcc_ex.o"
+"flashingled\stm32f1xx_hal_gpio.o"
+"flashingled\stm32f1xx_hal_dma.o"
+"flashingled\stm32f1xx_hal_cortex.o"
+"flashingled\stm32f1xx_hal_pwr.o"
+"flashingled\stm32f1xx_hal_flash.o"
+"flashingled\stm32f1xx_hal_flash_ex.o"
+"flashingled\stm32f1xx_hal_exti.o"
+"flashingled\system_stm32f1xx.o"
+--strict --scatter "FlashingLED\FlashingLED.sct"
+--summary_stderr --info summarysizes --map --load_addr_map_info --xref --callgraph --symbols
+--info sizes --info totals --info unused --info veneers
+--list "FlashingLED.map" -o FlashingLED\FlashingLED.axf
