@@ -57,6 +57,11 @@ void Error_Handler(void);
 /* USER CODE END EFP */
 
 /* Private defines -----------------------------------------------------------*/
+#define VL53L0X_XSH_Pin GPIO_PIN_8
+#define VL53L0X_XSH_GPIO_Port GPIOB
+#define VL53L0X_INT_Pin GPIO_PIN_9
+#define VL53L0X_INT_GPIO_Port GPIOB
+#define VL53L0X_INT_EXTI_IRQn EXTI9_5_IRQn
 
 /* USER CODE BEGIN Private defines */
 

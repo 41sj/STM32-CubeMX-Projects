@@ -3,7 +3,10 @@
 
 /* Includes ------------------------------------------------------------------*/
 #include "stm32f1xx_hal.h"
-#include "stdio.h"
+#include "stdio.h"//使用printf
+#include "string.h"//使用memcpy
+#include "stdlib.h"//使用 malloc、free、atoi这些
+
 
 void Error_Handler(void);
 

@@ -1,9 +1,8 @@
 #include "main.h"
 #include "dwt/bsp_dwt.h"
-#include "led/bsp_led.h"
 #include "usart/bsp_usart.h"
-
-
+#include "i2c/bsp_i2c.h" 
+#include "oled/bsp_i2c_oled.h"
 
 
 void SystemClock_Config(void);
@@ -23,8 +22,8 @@ int main(void)
 	
 	DWT_Init();//启动DWT计数器
 	MX_USART1_UART_Init();//初始化串口
-
-	
+	MX_I2C1_Init();//初始化I2C
+	OLED_Init();
 
   while (1)
   {

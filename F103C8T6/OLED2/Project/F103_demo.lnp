@@ -1,0 +1,24 @@
+--cpu Cortex-M3
+".\startup_stm32f103xb.o"
+".\system_stm32f1xx.o"
+".\stm32f1xx_hal.o"
+".\stm32f1xx_hal_cortex.o"
+".\stm32f1xx_hal_gpio.o"
+".\stm32f1xx_hal_rcc.o"
+".\stm32f1xx_hal_dma.o"
+".\stm32f1xx_hal_uart.o"
+".\stm32f1xx_hal_i2c.o"
+".\main.o"
+".\stm32f1xx_it.o"
+".\bsp_dwt.o"
+".\bsp_led.o"
+".\bsp_usart.o"
+".\bsp_i2c.o"
+".\bsp_i2c_oled.o"
+".\bsp_fonts.o"
+".\bsp_dht11.o"
+".\app_dht11_oled.o"
+--library_type=microlib --strict --scatter ".\F103_demo.sct"
+--summary_stderr --info summarysizes --map --load_addr_map_info --xref --callgraph --symbols
+--info sizes --info totals --info unused --info veneers
+--list ".\Listings\F103_demo.map" -o .\F103_demo.axf

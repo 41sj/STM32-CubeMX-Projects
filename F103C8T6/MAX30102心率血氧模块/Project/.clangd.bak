@@ -1,0 +1,26 @@
+CompileFlags:
+  Add:
+    - -isystemD:\Embedment\Keil5\Keil5_Core\ARM\ARMCC\include
+    - -isystemD:\Embedment\Keil5\Keil5_Core\ARM\ARMCC\include\arm_linux
+    - -isystemD:\Embedment\Keil5\Keil5_Core\ARM\ARMCC\include\arm_linux_compat
+    - -isystemD:\Embedment\Keil5\Keil5_Core\ARM\ARMCC\include\rw
+    - -ferror-limit=0
+  Remove:
+    - --cpu
+    - --li
+    - --c99
+    - --split_sections
+    - --diag_suppress=*
+    - --no_depend_system_headers
+    - --depend
+    - --strict
+    - --enum_is_int
+    - --gnu
+    - --apcs=*
+    - --signed_chars
+    - --split_ldm
+    - --execute_only
+    - -Otime
+  CompilationDatabase: ./build/MAX30102
+Diagnostics:
+  Suppress: "*"

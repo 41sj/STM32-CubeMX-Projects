@@ -1,0 +1,18 @@
+# STM32 CubeIDE / Keil
+Debug/
+Release/
+build/
+*.elf
+*.hex
+*.bin
+*.map
+*.o
+*.d
+*.lst
+.metadata/
+.settings/
+*.ioc.backup
+
+# 系统缓存
+.DS_Store
+Thumbs.db
