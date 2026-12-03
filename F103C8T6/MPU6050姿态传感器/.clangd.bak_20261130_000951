@@ -1,0 +1,26 @@
+CompileFlags:
+  Add:
+    - --target=arm-none-eabi
+    - -mcpu=cortex-m3
+    - -fms-extensions
+    - -D__value_in_regs=
+    - -isystemD:\Embedment\Keil5\Keil5_Core\ARM\ARMCC\include
+    - -isystemD:\Embedment\Keil5\Keil5_Core\ARM\ARMCC\include\arm_linux
+    - -isystemD:\Embedment\Keil5\Keil5_Core\ARM\ARMCC\include\arm_linux_compat
+    - -isystemD:\Embedment\Keil5\Keil5_Core\ARM\ARMCC\include\rw
+    - -ferror-limit=0
+    - -ID:\Embedment\STM32\CubeMXProject\F103C8T6\VL53L0X激光测距\Libraries\CMSIS\Include
+    - -ID:\Embedment\STM32\CubeMXProject\F103C8T6\VL53L0X激光测距\Libraries\CMSIS\Device\ST\STM32F1xx\Include
+    - -ID:\Embedment\STM32\CubeMXProject\F103C8T6\VL53L0X激光测距\Libraries\STM32F1xx_HAL_Driver\Inc
+    - -ID:\Embedment\STM32\CubeMXProject\F103C8T6\VL53L0X激光测距\User
+    - -ID:\Embedment\STM32\CubeMXProject\F103C8T6\VL53L0X激光测距\User\led
+    - -ID:\Embedment\STM32\CubeMXProject\F103C8T6\VL53L0X激光测距\User\i2c
+    - -ID:\Embedment\STM32\CubeMXProject\F103C8T6\VL53L0X激光测距\User\usart
+    - -ID:\Embedment\STM32\CubeMXProject\F103C8T6\VL53L0X激光测距\User\dwt
+    - -ID:\Embedment\STM32\CubeMXProject\F103C8T6\VL53L0X激光测距\User\vl53l0x
+    - -ID:\Embedment\STM32\CubeMXProject\F103C8T6\VL53L0X激光测距\User\vl53l0x\Api\core\inc
+    - -ID:\Embedment\STM32\CubeMXProject\F103C8T6\VL53L0X激光测距\User\vl53l0x\Api\platform\inc
+    - -ID:\Embedment\STM32\CubeMXProject\F103C8T6\VL53L0X激光测距\APP
+    - -ID:\Embedment\STM32\CubeMXProject\F103C8T6\VL53L0X激光测距\APP\vl53l0x
+    - -DUSE_HAL_DRIVER
+    - -DSTM32F103xB

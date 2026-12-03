@@ -1,0 +1,24 @@
+CompileFlags:
+  Add:
+    - --target=arm-none-eabi
+    - -mcpu=cortex-m3
+    - -fms-extensions
+    - -D__value_in_regs=
+    - '-isystemD:\Embedment\Keil5\Keil5_Core\ARM\ARMCC\include'
+    - '-isystemD:\Embedment\Keil5\Keil5_Core\ARM\ARMCC\include\arm_linux'
+    - '-isystemD:\Embedment\Keil5\Keil5_Core\ARM\ARMCC\include\arm_linux_compat'
+    - '-isystemD:\Embedment\Keil5\Keil5_Core\ARM\ARMCC\include\rw'
+    - -ferror-limit=0
+    - '-ID:\Embedment\STM32\CubeMXProject\F103C8T6\MPU6050姿态传感器\Libraries\CMSIS\Include'
+    - '-ID:\Embedment\STM32\CubeMXProject\F103C8T6\MPU6050姿态传感器\Libraries\CMSIS\Device\ST\STM32F1xx\Include'
+    - '-ID:\Embedment\STM32\CubeMXProject\F103C8T6\MPU6050姿态传感器\Libraries\STM32F1xx_HAL_Driver\Inc'
+    - '-ID:\Embedment\STM32\CubeMXProject\F103C8T6\MPU6050姿态传感器\User'
+    - '-ID:\Embedment\STM32\CubeMXProject\F103C8T6\MPU6050姿态传感器\User\led'
+    - '-ID:\Embedment\STM32\CubeMXProject\F103C8T6\MPU6050姿态传感器\User\i2c'
+    - '-ID:\Embedment\STM32\CubeMXProject\F103C8T6\MPU6050姿态传感器\User\usart'
+    - '-ID:\Embedment\STM32\CubeMXProject\F103C8T6\MPU6050姿态传感器\User\dwt'
+    - '-ID:\Embedment\STM32\CubeMXProject\F103C8T6\MPU6050姿态传感器\User\mpu6050'
+    - '-ID:\Embedment\STM32\CubeMXProject\F103C8T6\MPU6050姿态传感器\APP'
+    - '-ID:\Embedment\STM32\CubeMXProject\F103C8T6\MPU6050姿态传感器\APP\mpu6050'
+    - -DUSE_HAL_DRIVER
+    - -DSTM32F103xB

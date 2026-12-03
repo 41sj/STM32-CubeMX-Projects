@@ -1,0 +1,201 @@
+#include "bsp_i2c_mpu6050.h"
+#include "i2c/bsp_i2c.h"
+#include "led/bsp_led.h"
+
+volatile uint8_t mpu6050_int_flag = 0; // MPU6050中断标志位（中断里改，必须 volatile）
+
+void MPU6050_GPIO_Init(void) {
+  GPIO_InitTypeDef GPIO_InitStruct = {0};
+
+  /* GPIO端口时钟使能 */
+  __HAL_RCC_GPIOC_CLK_ENABLE();
+  __HAL_RCC_GPIOD_CLK_ENABLE();
+  __HAL_RCC_GPIOB_CLK_ENABLE();
+  __HAL_RCC_GPIOA_CLK_ENABLE();
+
+  /* 配置GPIO引脚初始输出电平 */
+  HAL_GPIO_WritePin(MPU6050_AD0_PIN_GPIO_Port, MPU6050_AD0_PIN_Pin,
+                    GPIO_PIN_RESET);
+
+  /* 配置GPIO引脚：MPU6050_INT中断引脚 */
+  GPIO_InitStruct.Pin = MPU6050_INT_PIN_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_IT_FALLING; // 外部中断，下降沿触发
+  GPIO_InitStruct.Pull = GPIO_NOPULL;          // 无上下拉（浮空）
+  HAL_GPIO_Init(MPU6050_INT_PIN_GPIO_Port, &GPIO_InitStruct);
+
+  /* 配置GPIO引脚：MPU6050_AD0地址选择引脚 */
+  GPIO_InitStruct.Pin = MPU6050_AD0_PIN_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;  // 推挽输出
+  GPIO_InitStruct.Pull = GPIO_NOPULL;          // 无上下拉
+  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW; // 低速模式
+  HAL_GPIO_Init(MPU6050_AD0_PIN_GPIO_Port, &GPIO_InitStruct);
+
+  /* EXTI外部中断NVIC配置 */
+  HAL_NVIC_SetPriority(EXTI9_5_IRQn, 5, 0); // 设置中断抢占优先级5，子优先级0
+  HAL_NVIC_EnableIRQ(EXTI9_5_IRQn);         // 使能EXTI9~5中断通道
+}
+
+void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin) {
+  if (GPIO_Pin == MPU6050_INT_PIN_Pin) {
+    // 在这里处理MPU6050的中断事件
+    mpu6050_int_flag = 1; // 设置中断标志位
+    R_LED_TOGGLE();       // 触发中断时切换红灯状态
+  }
+}
+
+// I2C 的从机地址是 7 位，HAL 库的 I2C 函数要求把 7
+// 位地址放到【bit7~bit1】，最低 bit0 用来做读写标记位，所以要左移 1 位。
+HAL_StatusTypeDef MPU6050_WriteReg(uint8_t write_addr, uint8_t byte) {
+  uint8_t data[2];
+  data[0] = write_addr;
+  data[1] = byte;
+  if (HAL_I2C_Master_Transmit(&hi2c2, MPU6050_AD0D_SLAVER_ARRD << 1, data, 2,
+                              100) == HAL_OK) {
+    return HAL_OK;
+  } else {
+    return HAL_ERROR;
+  }
+}
+uint8_t MPU6050_ReadReg(uint8_t read_addr) {
+  uint8_t data;
+  // 第一步：发送要读取的起始寄存器地址（带停止信号）
+  if (HAL_I2C_Master_Transmit(&hi2c2, MPU6050_AD0D_SLAVER_ARRD << 1, &read_addr,
+                              1, 100) == HAL_OK) {
+    // 第二步：接收字节数据
+    if (HAL_I2C_Master_Receive(&hi2c2, MPU6050_AD0D_SLAVER_ARRD << 1, &data, 1,
+                               100) == HAL_OK) {
+      return data;
+    }
+  }
+  return 0; // 返回0表示读取失败
+}
+
+HAL_StatusTypeDef MPU6050_ReadBuffer(uint8_t read_addr, uint8_t *buffer,
+                                     uint16_t len) {
+  if (HAL_I2C_Master_Transmit(&hi2c2, MPU6050_AD0D_SLAVER_ARRD << 1, &read_addr,
+                              1, 100) == HAL_OK) {
+    if (HAL_I2C_Master_Receive(&hi2c2, MPU6050_AD0D_SLAVER_ARRD << 1, buffer,
+                               len, 100) == HAL_OK) {
+      return HAL_OK;
+    }
+  }
+  return HAL_ERROR;
+}
+HAL_StatusTypeDef MPU6050_WriteBuffer(uint8_t write_addr, uint8_t *buffer,
+                                      uint16_t len) {
+  uint8_t *data = (uint8_t *)malloc(len + 1); // 分配内存空间
+  if (data == NULL) {
+    return HAL_ERROR; // 内存分配失败
+  }
+  data[0] = write_addr;          // 将寄存器地址放在第一个字节
+  memcpy(&data[1], buffer, len); // 将要写入的数据复制到后续字节
+  HAL_StatusTypeDef status = HAL_I2C_Master_Transmit(
+      &hi2c2, MPU6050_AD0D_SLAVER_ARRD << 1, data, len + 1, 100);
+  free(data); // 释放内存空间
+  return status;
+}
+
+uint8_t MPU6050_ReadID(void) { return MPU6050_ReadReg(MPU6050_REG_WHO_AM_I); }
+
+/* 扫描 I2C 总线，把所有有应答的 7 位地址打印出来 */
+void MPU6050_ScanBus(void) {
+  uint8_t addr;
+  uint8_t found = 0;
+
+  printf("I2C scan:");
+  for (addr = 0x08; addr < 0x78; addr++) {
+    if (HAL_I2C_IsDeviceReady(&hi2c2, (uint16_t)(addr << 1), 3, 20) == HAL_OK) {
+      printf(" 0x%02X", addr);
+      found++;
+    }
+  }
+  if (found == 0) {
+    printf(" nothing\r\n");
+  } else {
+    printf("\r\n");
+  }
+}
+void MPU6050_ClearInterrupt(void) {
+  // 必须读 INT_STATUS(0x3A) 才能清掉中断锁存；
+  // 读 INT_ENABLE(0x38) 只是把使能配置读回来，INT 会一直保持低电平，再也等不到下降沿
+  (void)MPU6050_ReadReg(MPU6050_REG_INT_STATUS);
+}
+
+void MPU6050_Init(void) {
+  uint8_t id = 0;
+  uint8_t retry = 0;
+
+  MX_I2C2_Init();      // 初始化 I2C 外设
+  MPU6050_GPIO_Init(); // 初始化 MPU6050 的 GPIO 引脚
+  HAL_Delay(50);       // 等模块上电稳定
+
+  MPU6050_ScanBus();   // 先看总线上到底有谁：0x68? 0x69? 还是一个都没有？
+
+  // 最多试 5 次，失败就返回，不要用 while 无限刷屏
+  for (retry = 0; retry < 5; retry++) {
+    id = MPU6050_ReadID();
+    if (id == 0x68) {
+      break;
+    }
+    printf("no ack, WHO_AM_I=0x%02X (try %d/5)\r\n", id, retry + 1);
+    HAL_Delay(200);
+  }
+
+  if (id != 0x68) {
+    printf("MPU6050 init FAILED: check SDA(PB11)/SCL(PB10)/VCC/GND/AD0\r\n");
+    return;
+  }
+  printf("MPU6050 found, ID=0x%02X\r\n", id);
+
+  // 软复位：让后面的配置从干净的默认状态开始
+  MPU6050_WriteReg(MPU6050_REG_PWR_MGMT_1, 0x80);
+  HAL_Delay(100);
+  // 唤醒 + 用 X 轴陀螺 PLL 做时钟源（比内部 8MHz RC 稳）
+  MPU6050_WriteReg(MPU6050_REG_PWR_MGMT_1, 0x01);
+  HAL_Delay(10);
+
+  // 采样率 1kHz/(1+7) = 125Hz
+  MPU6050_WriteReg(MPU6050_REG_SMPLRT_DIV, 0x07);
+  // DLPF 44Hz（DLPF_6 只有 5Hz，姿态解算会明显滞后）
+  MPU6050_WriteReg(MPU6050_REG_CONFIG, MPU6050_DLPF_3);
+  // 陀螺仪 ±2000°/s，加速度 ±2g
+  MPU6050_WriteReg(MPU6050_REG_GYRO_CONFIG, MPU6050_GYRO_FS_2000);
+  MPU6050_WriteReg(MPU6050_REG_ACCEL_CONFIG, MPU6050_ACCEL_FS_2G);
+  // 中断：推挽、低电平有效、锁存到读 INT_STATUS
+  MPU6050_WriteReg(MPU6050_REG_INT_PIN_CFG, 0xA0);
+  // 使能 Data Ready 中断
+  MPU6050_WriteReg(MPU6050_REG_INT_ENABLE, 0x01);
+
+  printf("MPU6050 init done\r\n");
+}
+
+void MPU6050_ReadAcc(short *accel_data) {
+  uint8_t buffer[6];
+  if (MPU6050_ReadBuffer(MPU6050_REG_ACCEL_XOUT_H, buffer, 6) == HAL_OK) {
+    // 将读取到的加速度数据转换为 16 位有符号整数
+    accel_data[0] = (int16_t)((buffer[0] << 8) | buffer[1]);
+    accel_data[1] = (int16_t)((buffer[2] << 8) | buffer[3]);
+    accel_data[2] = (int16_t)((buffer[4] << 8) | buffer[5]);
+  }
+}
+void MPU6050_ReadGyro(short *gyro_data) {
+  uint8_t buffer[6];
+  if (MPU6050_ReadBuffer(MPU6050_REG_GYRO_XOUT_H, buffer, 6) == HAL_OK) {
+    // 将读取到的陀螺仪数据转换为 16 位有符号整数
+    gyro_data[0] = (int16_t)((buffer[0] << 8) | buffer[1]);
+    gyro_data[1] = (int16_t)((buffer[2] << 8) | buffer[3]);
+    gyro_data[2] = (int16_t)((buffer[4] << 8) | buffer[5]);
+  }
+}
+void MPU6050_ReadTemp(short *temp_data) {
+  uint8_t buffer[2];
+  if (MPU6050_ReadBuffer(MPU6050_REG_TEMP_OUT_H, buffer, 2) == HAL_OK) {
+    // 将读取到的温度数据转换为 16 位有符号整数
+    *temp_data = (int16_t)((buffer[0] << 8) | buffer[1]);
+  }
+}
+void MPU6050_ReturnTemp(float *temp_celsius) {
+  short temp_raw = 0; // 读失败时也不会用未初始化的栈值算温度
+  MPU6050_ReadTemp(&temp_raw);
+  *temp_celsius = (temp_raw / MPU6050_TEMP_SENS) + MPU6050_TEMP_OFFSET;
+}

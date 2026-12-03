@@ -1,18 +1,38 @@
-# STM32 CubeIDE / Keil
-Debug/
-Release/
-build/
-*.elf
+# MDK编译输出
+*.o
+*.crf
+*.d
+*.axf
 *.hex
 *.bin
 *.map
-*.o
-*.d
+*.dep
+*.htm
+*.sct
+*.uvguix.*
+*.bak
 *.lst
-.metadata/
-.settings/
-*.ioc.backup
+*.lnp
 
-# 系统缓存
-.DS_Store
-Thumbs.db
+# CubeMX生成
+.MXProject
+*.ioc.backup
+Generated/
+
+# 其他
+.idea/
+.vscode/
+__pycache__/
+
+# EIDE / VS Code artifacts
+**/.eide/
+**/.cmsis/
+**/Project/EIDE/
+*.code-workspace
+# Keil build outputs
+Debug/
+Listings/
+Objects/
+DebugConfig/
+*.scvd
+*.iex
